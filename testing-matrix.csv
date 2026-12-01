@@ -1,0 +1,10 @@
+Test ID,Test Scenario,Expected Result,Actual Result,Status,Evidence File
+T-01,Admin DHCP,Client receives address from 192.168.10.0/24,To be completed,Not tested,
+T-02,Operations DHCP,Client receives address from 192.168.20.0/24,To be completed,Not tested,
+T-03,Guest DHCP,Client receives address from 192.168.30.0/24,To be completed,Not tested,
+T-04,Client to VLAN gateway,Ping succeeds,To be completed,Not tested,
+T-05,Guest to Admin subnet,Access denied,To be completed,Not tested,
+T-06,Guest to Management subnet,Access denied,To be completed,Not tested,
+T-07,DNS lookup,portal.kantor.lab resolves to external test server,To be completed,Not tested,
+T-08,External HTTP access,Permitted client opens test website,To be completed,Not tested,
+T-09,NAT verification,Translation appears after outbound traffic,To be completed,Not tested,

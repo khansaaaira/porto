@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portofolio TJKT Khansa Humaira — project lab perancangan jaringan kantor kecil menggunakan Cisco Packet Tracer.">
+  <meta name="theme-color" content="#101827">
+  <title>Khansa Humaira | TJKT & Network Engineering Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111c2e;
+      --panel-2: #152238;
+      --line: #263750;
+      --text: #edf4ff;
+      --muted: #a7b6ca;
+      --accent: #68d5c2;
+      --accent-2: #8cb8ff;
+      --warning: #f4c979;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: radial-gradient(circle at 85% 0%, #172b46 0, transparent 32rem), var(--bg);
+      color: var(--text); font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header { padding: 22px 0; border-bottom: 1px solid rgba(167,182,202,.15); }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-weight:800; letter-spacing:.04em; color:var(--text); }
+    .navlinks { display:flex; flex-wrap:wrap; gap:18px; font-size:.92rem; }
+    .navlinks a { color:var(--muted); }
+    .hero { padding: 76px 0 58px; display:grid; grid-template-columns: 1.35fr .65fr; gap:36px; align-items:center; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; font-size:.78rem; font-weight:800; letter-spacing:.16em; }
+    h1 { font-size:clamp(2.5rem, 6vw, 4.8rem); line-height:1.04; letter-spacing:-.055em; margin:14px 0 18px; }
+    h1 span { color:var(--accent); }
+    .lead { max-width:690px; color:var(--muted); font-size:1.12rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:11px 17px; border:1px solid var(--line); border-radius:10px; color:var(--text); font-weight:700; }
+    .btn.primary { background:var(--accent); color:#07131b; border-color:var(--accent); }
+    .profile-card { padding:24px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(145deg, rgba(21,34,56,.95), rgba(17,28,46,.8)); box-shadow:0 18px 50px rgba(0,0,0,.18); }
+    .monogram { width:72px; height:72px; display:grid; place-items:center; border-radius:20px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#07131b; font-size:1.55rem; font-weight:900; }
+    .profile-card h2 { margin:18px 0 4px; font-size:1.25rem; }
+    .profile-card p { margin:0; color:var(--muted); }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+    .tag { padding:5px 10px; color:#cfe2f7; background:#1a2b43; border:1px solid #30435e; border-radius:999px; font-size:.8rem; }
+    section { padding:48px 0; border-top:1px solid rgba(167,182,202,.13); }
+    .section-head { margin-bottom:24px; }
+    .section-head h2 { margin:0 0 6px; font-size:clamp(1.6rem,3vw,2.2rem); letter-spacing:-.03em; }
+    .section-head p { margin:0; color:var(--muted); }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .card { padding:22px; background:var(--panel); border:1px solid var(--line); border-radius:15px; }
+    .card h3 { margin:0 0 9px; font-size:1.08rem; }
+    .card p, .card li { color:var(--muted); }
+    .card ul { padding-left:20px; margin:10px 0 0; }
+    .status { display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border:1px solid rgba(244,201,121,.35); background:rgba(244,201,121,.09); color:var(--warning); border-radius:999px; font-size:.8rem; font-weight:800; }
+    .status-dot { width:7px; height:7px; border-radius:50%; background:var(--warning); }
+    .project-title { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; margin-bottom:14px; }
+    .project-title h3 { margin:0; font-size:1.3rem; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
+    table { width:100%; border-collapse:collapse; min-width:570px; background:var(--panel); }
+    th,td { padding:12px 14px; text-align:left; border-bottom:1px solid var(--line); }
+    th { color:#dbeaff; background:#182840; font-size:.88rem; }
+    td { color:var(--muted); font-size:.93rem; }
+    tr:last-child td { border-bottom:0; }
+    .diagram { padding:12px; background:#0d1727; border:1px solid var(--line); border-radius:15px; }
+    .diagram img { display:block; width:100%; height:auto; }
+    .note { padding:15px 17px; border-left:3px solid var(--warning); background:rgba(244,201,121,.07); border-radius:0 10px 10px 0; color:#dfd4be; }
+    .steps { counter-reset:step; display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .step { padding:16px; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+    .step strong { display:block; color:var(--text); margin-bottom:4px; }
+    .step span { color:var(--muted); font-size:.93rem; }
+    .muted { color:var(--muted); }
+    .skill-list { display:flex; flex-wrap:wrap; gap:10px; }
+    .skill { padding:9px 12px; border-radius:9px; background:#15263d; border:1px solid #2b405c; color:#d7e7fa; }
+    footer { padding:30px 0 48px; color:var(--muted); font-size:.9rem; }
+    .small { font-size:.85rem; }
+    @media (max-width:760px) {
+      .hero { grid-template-columns:1fr; padding-top:52px; }
+      .grid2,.steps { grid-template-columns:1fr; }
+      .nav { align-items:flex-start; flex-direction:column; }
+      .navlinks { gap:12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">KH / NETWORK PORTFOLIO</a>
+      <nav class="navlinks" aria-label="Navigasi utama">
+        <a href="#about">About</a><a href="#project">Project</a><a href="#design">Network Design</a><a href="#testing">Testing Plan</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">TJKT Student · Aspiring Network Engineer</div>
+        <h1>Hi, I'm <span>Khansa.</span></h1>
+        <p class="lead">Saya sedang mengembangkan kemampuan di bidang network infrastructure, switching, routing, network services, dan troubleshooting. Di halaman ini saya mendokumentasikan proses belajar melalui project lab yang terstruktur dan dapat diuji.</p>
+        <div class="actions">
+          <a class="btn primary" href="#project">View Featured Project</a>
+          <a class="btn" href="#contact">Contact & Links</a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <div class="monogram" aria-hidden="true">KH</div>
+        <h2>Khansa Humaira</h2>
+        <p>Teknik Jaringan Komputer dan Telekomunikasi (TJKT)</p>
+        <div class="tags"><span class="tag">Networking</span><span class="tag">Cisco Packet Tracer</span><span class="tag">MikroTik</span><span class="tag">Troubleshooting</span></div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="section-head"><h2>About Me</h2><p>Fokus belajar dan arah pengembangan kompetensi.</p></div>
+      <div class="grid2">
+        <article class="card">
+          <h3>Profile</h3>
+          <p>Saya merupakan siswi TJKT yang tertarik pada pengelolaan infrastruktur jaringan komputer. Saya sedang memperkuat pemahaman melalui praktik konfigurasi, simulasi topologi, pengujian konektivitas, dan dokumentasi teknis.</p>
+        </article>
+        <article class="card">
+          <h3>Career Interest</h3>
+          <p>Network Engineer / Network Administrator</p>
+          <p class="small">Target pengembangan: memahami kebutuhan jaringan, menyusun addressing plan, melakukan konfigurasi perangkat, menguji layanan, dan menganalisis gangguan secara sistematis.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="project">
+      <div class="section-head"><h2>Featured Project</h2><p>Project lab mandiri — simulasi infrastruktur jaringan kantor kecil.</p></div>
+      <article class="card">
+        <div class="project-title">
+          <h3>Small Office Network Infrastructure</h3>
+          <span class="status"><span class="status-dot"></span>Lab project · Build & validation</span>
+        </div>
+        <p><strong>Project title:</strong> Design and Implementation of a Small Office Network Using VLAN, Inter-VLAN Routing, DHCP, NAT, and ACL.</p>
+        <p><strong>Scenario:</strong> Merancang jaringan untuk kantor kecil dengan divisi Admin, Operasional, dan Guest. Jaringan dipisahkan secara logis menggunakan VLAN, menggunakan DHCP untuk distribusi alamat IP, serta menerapkan pembatasan akses Guest terhadap jaringan internal.</p>
+        <div class="grid2" style="margin-top:16px">
+          <div>
+            <h3>Objectives</h3>
+            <ul>
+              <li>Membuat segmentasi jaringan berdasarkan divisi.</li>
+              <li>Menerapkan inter-VLAN routing.</li>
+              <li>Mengaktifkan layanan DHCP dan DNS.</li>
+              <li>Mengatur akses jaringan keluar melalui NAT.</li>
+              <li>Membatasi akses jaringan Guest menggunakan ACL.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Tools & Environment</h3>
+            <ul>
+              <li>Cisco Packet Tracer — simulasi topologi dan konfigurasi.</li>
+              <li>VirtualBox dan MikroTik CHR — rencana lab lanjutan.</li>
+              <li>Microsoft Excel / Google Sheets — IP plan dan test matrix.</li>
+              <li>Word / Google Docs — laporan teknis.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note" style="margin-top:18px"><strong>Project status:</strong> Halaman ini merupakan contoh publikasi project lab. Perbarui status, konfigurasi, screenshot, dan hasil pengujian setelah seluruh tahap benar-benar dikerjakan. Tidak ada hasil PASS yang diklaim sebelum pengujian dilakukan.</div>
+      </article>
+    </section>
+
+    <section id="design">
+      <div class="section-head"><h2>Network Design</h2><p>Rancangan logis yang menjadi dasar implementasi di Cisco Packet Tracer.</p></div>
+      <div class="diagram"><img src="assets/network-topology.svg" alt="Diagram rancangan jaringan kantor kecil: external web server dan ISP terhubung ke router R1, lalu ke switch utama dan switch kedua yang melayani VLAN Admin, Operasional, Guest, dan Server."></div>
+      <p class="muted small">Diagram merupakan rancangan simulasi. Susunan port dan perangkat aktual harus disesuaikan dengan file Packet Tracer final.</p>
+      <div style="height:18px"></div>
+      <h3>VLAN & IP Addressing Plan</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>VLAN ID</th><th>Name</th><th>Network</th><th>Gateway</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>10</td><td>ADMIN</td><td>192.168.10.0/24</td><td>192.168.10.1</td><td>Administrasi</td></tr>
+            <tr><td>20</td><td>OPERASIONAL</td><td>192.168.20.0/24</td><td>192.168.20.1</td><td>Operasional</td></tr>
+            <tr><td>30</td><td>GUEST</td><td>192.168.30.0/24</td><td>192.168.30.1</td><td>Akses pengunjung</td></tr>
+            <tr><td>40</td><td>SERVER</td><td>192.168.40.0/24</td><td>192.168.40.1</td><td>Layanan internal</td></tr>
+            <tr><td>99</td><td>MANAGEMENT</td><td>192.168.99.0/24</td><td>192.168.99.1</td><td>Manajemen perangkat</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="height:18px"></div>
+      <div class="grid2">
+        <article class="card"><h3>Core Components</h3><p>1 router kantor, 1 router ISP, 2 managed switches, end devices, internal DNS server, dan external web server.</p></article>
+        <article class="card"><h3>Key Technologies</h3><p>VLAN, 802.1Q trunking, Router-on-a-Stick, DHCP, DNS, static default route, NAT overload, dan extended ACL.</p></article>
+      </div>
+    </section>
+
+    <section id="implementation">
+      <div class="section-head"><h2>Implementation Workflow</h2><p>Urutan pengerjaan agar konfigurasi mudah ditelusuri dan diuji.</p></div>
+      <div class="steps">
+        <div class="step"><strong>01 · Planning</strong><span>Menentukan kebutuhan, perangkat, segmentasi VLAN, dan IP addressing plan.</span></div>
+        <div class="step"><strong>02 · Topology</strong><span>Menyusun perangkat dan koneksi antar-router, switch, server, serta client.</span></div>
+        <div class="step"><strong>03 · Switching</strong><span>Membuat VLAN, access port, trunk link, dan management SVI.</span></div>
+        <div class="step"><strong>04 · Routing & Services</strong><span>Mengatur inter-VLAN routing, DHCP, DNS, default route, dan NAT.</span></div>
+        <div class="step"><strong>05 · Security</strong><span>Menerapkan ACL untuk membatasi akses Guest ke subnet internal.</span></div>
+        <div class="step"><strong>06 · Verification</strong><span>Melakukan uji konektivitas, layanan, akses, dan troubleshooting.</span></div>
+      </div>
+    </section>
+
+    <section id="testing">
+      <div class="section-head"><h2>Testing & Verification Plan</h2><p>Kriteria pengujian yang harus dibuktikan dengan hasil aktual.</p></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Test</th><th>Expected Result</th><th>Evidence to Attach</th></tr></thead>
+          <tbody>
+            <tr><td>DHCP — VLAN 10/20/30</td><td>Client menerima IP dari subnet VLAN masing-masing</td><td>Screenshot ipconfig dan DHCP binding</td></tr>
+            <tr><td>Gateway connectivity</td><td>Client dapat melakukan ping ke gateway VLAN</td><td>Screenshot command prompt</td></tr>
+            <tr><td>Inter-VLAN access</td><td>Komunikasi antar-divisi mengikuti kebijakan</td><td>Ping test antar-client</td></tr>
+            <tr><td>Guest isolation</td><td>Guest tidak dapat mengakses subnet internal terlarang</td><td>ACL counters dan ping test</td></tr>
+            <tr><td>DNS resolution</td><td>Nama portal.kantor.lab diterjemahkan ke IP server</td><td>nslookup dan DNS service</td></tr>
+            <tr><td>External web access</td><td>Client yang diizinkan dapat membuka web server eksternal</td><td>Browser dan NAT translation</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:18px"><strong>Verification note:</strong> Kolom di atas adalah target pengujian, bukan hasil aktual. Setelah lab selesai, tambahkan kolom Actual Result dan Status (PASS/FAIL), lalu tautkan screenshot bukti untuk setiap pengujian.</p>
+    </section>
+
+    <section id="skills">
+      <div class="section-head"><h2>Skills Demonstrated</h2><p>Kompetensi yang menjadi fokus project ini.</p></div>
+      <div class="skill-list">
+        <span class="skill">Network Topology Design</span><span class="skill">IP Addressing</span><span class="skill">VLAN Segmentation</span><span class="skill">802.1Q Trunking</span><span class="skill">Inter-VLAN Routing</span><span class="skill">DHCP & DNS</span><span class="skill">NAT Overload</span><span class="skill">Access Control List</span><span class="skill">Connectivity Testing</span><span class="skill">Network Troubleshooting</span><span class="skill">Technical Documentation</span>
+      </div>
+      <p class="muted small" style="margin-top:14px">Daftar ini menjelaskan ruang lingkup kompetensi yang dilatih dalam project. Sesuaikan setelah kamu menyelesaikan dan memahami setiap bagian.</p>
+    </section>
+
+    <section id="deliverables">
+      <div class="section-head"><h2>Project Deliverables</h2><p>File yang akan dilampirkan setelah implementasi dan validasi selesai.</p></div>
+      <div class="grid2">
+        <article class="card"><h3>Simulation & Configuration</h3><ul><li>File Cisco Packet Tracer (.pkt)</li><li>Router and switch configuration notes</li><li>IP addressing spreadsheet</li><li>Network topology diagram</li></ul></article>
+        <article class="card"><h3>Evidence & Reports</h3><ul><li>Testing matrix with actual results</li><li>DHCP, routing, NAT, and ACL screenshots</li><li>At least three troubleshooting cases</li><li>Final technical report (PDF)</li></ul></article>
+      </div>
+      <p class="muted small">Saat file sudah siap, unggah ke repository dan tambahkan tautan langsung pada bagian ini atau pada README project.</p>
+    </section>
+
+    <section id="contact">
+      <div class="section-head"><h2>Contact & Links</h2><p>Hubungi saya atau lihat repository project.</p></div>
+      <div class="card">
+        <p><strong>Name:</strong> Khansa Humaira</p>
+        <p><strong>Focus:</strong> TJKT · Network Engineering · Network Administration</p>
+        <p><strong>GitHub:</strong> <span class="muted">Tambahkan URL profil GitHub kamu setelah repository dibuat.</span></p>
+        <p><strong>LinkedIn:</strong> <span class="muted">Tambahkan URL profil LinkedIn kamu di sini.</span></p>
+        <p class="small muted">Jangan cantumkan nomor telepon, alamat rumah, atau data pribadi lain yang tidak diperlukan pada halaman publik.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 Khansa Humaira · TJKT / Network Engineering Portfolio · Built as a learning project.</div></footer>
+</body>
+</html>
